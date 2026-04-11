@@ -52,12 +52,12 @@ vmv() { nvim +"Renamer $1"; }
 export CPPFLAGS CFLAGS CXXFLAGS LDFLAGS CC CXX
 envdbg() {
 	CFLAGS='-Og -pipe -fno-plt -Wall -Wextra -Wno-unused-parameter -g'
-	CXXFLAGS='-Og -pipe -fno-plt -Wall -Wextra -Wno-unused-parameter -Wp,-D_GLIBCXX_DEBUG -g -std=c++20'
+	CXXFLAGS='-Og -pipe -fno-plt -Wall -Wextra -Wno-unused-parameter -Wp,-D_GLIBCXX_DEBUG -g -std=c++23'
 	LDFLAGS='-Wl,-O1,--sort-common,--as-needed,-z,relro,-z,now'
 }
 envrel() {
 	CFLAGS='-O2 -pipe -fno-plt -Wp,-D_FORTIFY_SOURCE=3 -Wall -Wextra -Wno-unused-parameter -g -flto=auto'
-	CXXFLAGS='-O2 -pipe -fno-plt -Wp,-D_FORTIFY_SOURCE=3 -Wall -Wextra -Wno-unused-parameter -g -Wp,-D_GLIBCXX_ASSERTIONS -std=c++20 -flto=auto'
+	CXXFLAGS='-O2 -pipe -fno-plt -Wp,-D_FORTIFY_SOURCE=3 -Wall -Wextra -Wno-unused-parameter -g -Wp,-D_GLIBCXX_ASSERTIONS -std=c++23 -flto=auto'
 	LDFLAGS='-Wl,-O1,--sort-common,--as-needed,-z,relro,-z,now -flto=auto'
 }
 
@@ -78,7 +78,7 @@ alias tb='nc termbin.com 9999'
 alias ix="curl -F 'f:1=<-' ix.io"
 alias bp="curl -F 'raw=<-' https://bpa.st/curl"
 alias imgur="{ curl -sH 'Authorization: Client-ID 0bffa5b4ac8383c' -F 'image=<-' https://api.imgur.com/3/image | jq -r .data.link; }"
-alias 0x0="curl -F'file=@-' http://0x0.st"
+alias 0x0="curl -F'file=@-' https://0x0.st"
 alias x0="curl -F'file=@-' https://x0.at"
 # alias man=$'LESS_TERMCAP_md="\e[01;91m" LESS_TERMCAP_me="\e[0m" LESS_TERMCAP_us="\e[01;32m" LESS_TERMCAP_ue="\e[0m" man'
 alias man='LESS=Dd+r\$DuG GROFF_NO_SGR= man'

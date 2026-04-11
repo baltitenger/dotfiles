@@ -264,6 +264,9 @@ mode "workspace" {
 
 	bindsym F12    exec fos.sh
 
+	bindgesture swipe:left  exec wtype -M alt -k left  -m alt
+	bindgesture swipe:right exec wtype -M alt -k right -m alt
+
 #
 # Misc
 #
