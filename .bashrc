@@ -2,7 +2,7 @@
 [[ $- != *i* ]] && return
 
 unset PROMPT_COMMAND
-shopt -s globstar histappend lithist
+shopt -s globstar histappend
 # tabs -2 2>/dev/null
 HISTCONTROL=ignoreboth
 HISTSIZE=10000
@@ -27,6 +27,10 @@ shortps1() {
 	PS1="$SHORTPS1"
 }
 longps1
+
+PS0='\e]133;C\e\\'
+command_done() { printf '\e]133;D\e\\'; }
+PROMPT_COMMAND=command_done
 
 precmd() {
 	local cmd rest
@@ -114,6 +118,7 @@ if [ "$XDG_SESSION_TYPE" = tty ]; then
 	sway() {
 		systemctl --user reset-failed
 		exec systemd-cat systemd-run --user --scope -u sway-session \
+			-p OOMPolicy=continue \
 			-E GTK_THEME=Breeze:dark \
 			-E QT_QPA_PLATFORMTHEME=kde \
 			-E SDL_VIDEODRIVER=wayland,x11 \

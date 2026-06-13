@@ -216,7 +216,7 @@ vim.diagnostic.set = function(namespace, bufnr, diags, opts)
 	return orig_diagnostic_set(namespace, bufnr, diags, opts)
 end
 
-vim.pack.add({
+vim.pack.add{
 	'https://codeberg.org/mfussenegger/nvim-jdtls',
 	'https://github.com/neovim/nvim-lspconfig',
 	'https://github.com/junegunn/vim-easy-align',
@@ -232,9 +232,9 @@ vim.pack.add({
 	-- 'mattn/emmet-vim',
 	-- 'ray-x/lsp_signature.nvim',
 	-- 'hrsh7th/nvim-cmp', 'hrsh7th/cmp-buffer', 'hrsh7th/cmp-path', 'hrsh7th/cmp-nvim-lsp', 'saadparwaiz1/cmp_luasnip', 'L3MON4D3/LuaSnip', 'hrsh7th/cmp-nvim-lsp-signature-help',
-})
+}
 
-vim.lsp.enable{'clangd', 'html', 'cssls', 'jsonls', 'ts_ls', 'pyright', 'texlab', 'omnisharp', 'rust_analyzer', 'hls', 'gdscript', 'zls', 'gopls', 'c3_lsp', 'jdtls'}
+vim.lsp.enable{'clangd', 'html', 'cssls', 'jsonls', 'ts_ls', 'pyright', 'texlab', 'omnisharp', 'hls', 'gdscript', 'zls', 'gopls', 'c3_lsp', 'jdtls'}
 vim.lsp.config('clangd', {
 	cmd = { 'clangd', '--compile-commands-dir=build', '--query-driver=/usr/bin/*-gcc' }
 })
@@ -268,7 +268,7 @@ autocmd{'LspAttach', callback = function(ev)
 		map('n', ' f', vim.lsp.buf.format)
 	end
 	if client:supports_method('textDocument/rangeFormatting') then
-		map('v', ' f', function() vim.lsp.buf.format(); vim.apin.nvim_input('<Esc>') end)
+		map('v', ' f', function() vim.lsp.buf.format(); vim.api.nvim_input('<Esc>') end)
 	end
 	if client:supports_method('textDocument/completion') then
 		vim.lsp.completion.enable(true, client.id, ev.buf, {
@@ -308,8 +308,8 @@ end}
 vim.g.RenamerSupportColonWToRename = 1
 
 -- nvim-treesitter/nvim-treesitter
-require'nvim-treesitter'.install{'go', 'python', 'javascript', 'typescript'}
-autocmd{'FileType', {'c', 'go', 'python', 'javascript', 'typescript'}, callback = function()
+require'nvim-treesitter'.install{'go', 'cpp', 'python', 'javascript', 'typescript'}
+autocmd{'FileType', {'c', 'cpp', 'go', 'python', 'javascript', 'typescript', 'smali', 'llvm'}, callback = function()
 	vim.treesitter.start()
 	vim.wo.foldexpr = 'v:lua.vim.treesitter.foldexpr()'
 	vim.wo.foldmethod = 'expr'
