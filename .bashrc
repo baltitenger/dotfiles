@@ -112,17 +112,13 @@ info() { nvim -R -M +"Info $1 $2" +only; }
 # [ "$XDG_SESSION_TYPE" = tty ] && alias sway='systemctl --user reset-failed; exec systemd-cat systemd-run --user --scope -u sway-session -E TERMINAL=foot -E QT_QPA_PLATFORMTHEME=kde -E XDG_CURRENT_DESKTOP=sway -E SDL_VIDEODRIVER=wayland -E _JAVA_AWT_WM_NONREPARENTING=1 -E VDPAU_DRIVER=va_gl -E WLR_SCENE_DISABLE_DIRECT_SCANOUT=1 sway'
 if [ "$XDG_SESSION_TYPE" = tty ]; then
 	sway() {
-		systemctl --user reset-failed
-		exec systemd-cat systemd-run --user --scope -u sway-session \
-			-E GTK_THEME=Breeze:dark \
-			-E QT_QPA_PLATFORMTHEME=kde \
-			-E SDL_VIDEODRIVER=wayland,x11 \
-			-E TERMINAL=foot \
-			-E VDPAU_DRIVER=va_gl \
-			-E WLR_RENDERER=vulkan \
-			-E XDG_CURRENT_DESKTOP=sway \
-			-E _JAVA_AWT_WM_NONREPARENTING=1 \
-			sway "$@"
+		grep -q i5-2540M /proc/cpuinfo || export WLR_RENDERER=vulkan
+		SDL_VIDEODRIVER=wayland,x11 \
+		TERMINAL=foot \
+		XDG_CURRENT_DESKTOP=sway \
+		_JAVA_AWT_WM_NONREPARENTING=1 \
+		QT_QPA_PLATFORMTHEME=gtk3 \
+		exec systemd-cat sway "$@"
 	}
 	[ "$XDG_VTNR" = 1 ] && sway
 fi
